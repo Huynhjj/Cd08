@@ -17,6 +17,64 @@ const byNumber = key => (a, b) => (a[key] ?? Infinity) === (b[key] ?? Infinity) 
 const byName = (a, b) => a.ten.localeCompare(b.ten, 'vi');
 const sorters = { az: byName, za: (a, b) => byName(b, a), cost: byNumber('chiPhi'), time: byNumber('thoiLuong') };
 
+// Lịch trình: chỉ lưu mã địa điểm trong trình duyệt
+const KEY = 'lichTrinh';
+function loadPlan() {
+  try { const ids = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(ids) ? ids : []; }
+  catch { return []; }
+}
+function savePlan(ids) {
+  try { localStorage.setItem(KEY, JSON.stringify(ids)); return true; }
+  catch { alert('Trình duyệt không cho lưu. Hãy tắt chế độ ẩn danh.'); return false; }
+}
+function button(text, parent, action) {
+  const b = el('button', text, parent);
+  b.type = 'button';
+  b.className = 'btn';
+  b.style.cssText = 'border:0;margin:4px 6px 0 0;min-height:44px;font:inherit;cursor:pointer';
+  b.onclick = action;
+  return b;
+}
+function addButton(id, parent) {
+  const added = () => loadPlan().includes(id);
+  const b = button(added() ? 'Đã có trong lịch trình' : 'Thêm vào lịch trình', parent, () => {
+    if (!added() && savePlan([...loadPlan(), id])) b.textContent = 'Đã có trong lịch trình';
+  });
+}
+
+function renderPlan(data) {
+  const list = document.getElementById('plan');
+  const pick = document.getElementById('pick');
+  data.forEach(d => { el('option', d.ten, pick).value = d.id; });
+
+  function draw() {
+    const ids = loadPlan().filter(id => data.some(d => d.id === id));
+    document.getElementById('status').textContent =
+      ids.length ? `${ids.length} điểm trong lịch trình` : 'Chưa có điểm nào. Hãy chọn một địa điểm để thêm.';
+    list.replaceChildren();
+    ids.forEach((id, i) => {
+      const li = el('li', undefined, list);
+      el('strong', data.find(d => d.id === id).ten, li);
+      el('br', undefined, li);
+      const move = step => {
+        const next = [...ids];
+        [next[i], next[i + step]] = [next[i + step], next[i]];
+        savePlan(next); draw();
+      };
+      if (i > 0) button('Lên', li, () => move(-1));
+      if (i < ids.length - 1) button('Xuống', li, () => move(1));
+      button('Xóa', li, () => { savePlan(ids.filter(x => x !== id)); draw(); });
+    });
+  }
+
+  document.getElementById('add').onclick = () => {
+    const ids = loadPlan();
+    if (pick.value && !ids.includes(pick.value)) savePlan([...ids, pick.value]);
+    draw();
+  };
+  draw();
+}
+
 function renderList(data) {
   const form = document.getElementById('filters');
   const list = document.getElementById('list');
@@ -44,6 +102,8 @@ function renderList(data) {
       tag.dataset.type = d.loaiHinh || '';
       el('p', d.moTa || NO_DATA, card);
       el('a', 'Xem chi tiết', card).href = `chi-tiet.html?id=${encodeURIComponent(d.id)}`;
+      el('br', undefined, card);
+      addButton(d.id, card);
     });
   }
 
@@ -65,6 +125,7 @@ function renderDetail(data) {
   status.textContent = '';
   const box = document.getElementById('detail');
   el('h1', d.ten, box);
+  addButton(d.id, box);
   if (d.anh) { const img = el('img', undefined, box); img.src = d.anh; img.alt = d.ten; }
   const list = el('dl', undefined, box);
   const fields = { khuVuc: 'Khu vực cũ', xaPhuong: 'Xã/phường', moTa: 'Mô tả', loaiHinh: 'Loại hình',
@@ -80,10 +141,10 @@ function renderDetail(data) {
   }
 }
 
-if (page === 'danh-muc' || page === 'chi-tiet') {
+if (['danh-muc', 'chi-tiet', 'tien-ich'].includes(page)) {
   fetch('diadiem.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(page === 'danh-muc' ? renderList : renderDetail)
+    .then({ 'danh-muc': renderList, 'chi-tiet': renderDetail, 'tien-ich': renderPlan }[page])
     .catch(() => {
       document.getElementById('status').textContent =
         'Không đọc được dữ liệu. Hãy mở web bằng Live Server và kiểm tra file diadiem.json.';
