@@ -29,7 +29,7 @@ function renderList(data) {
     const items = data.filter(d =>
       (!kv || d.khuVuc === kv) &&
       (!loai || d.loaiHinh === loai) &&
-      plain([d.ten, d.moTa, d.xaPhuong, d.loaiHinh, ...(d.hoatDong || []), ...(d.soThich || [])].join(' ')).includes(word)
+      plain([d.khuVuc, d.ten, d.moTa, d.xaPhuong, d.loaiHinh, ...(d.hoatDong || []), ...(d.soThich || [])].join(' ')).includes(word)
     ).sort(sorters[sort]);
     document.getElementById('status').textContent =
       items.length ? `${items.length} địa điểm` : 'Không có địa điểm phù hợp. Hãy bấm "Đặt lại".';
