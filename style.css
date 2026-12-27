@@ -1,0 +1,50 @@
+:root{color-scheme:light;
+--primary:#245B45;--primary-hover:#193F30;--secondary:#376C52;--accent:#719B78;--pale-green:#EAF1E8;
+--bg-main:#F8F8F3;--bg-card:#FFF;--bg-cream:#F0EBDD;--text-heading:#245B45;--text-primary:#29352D;--text-secondary:#66736A;--text-white:#FFF;--border:#E3E8DF;
+--success-bg:#E5F3E9;--success-text:#267344;--warning-bg:#FFF3D9;--warning-text:#946314;--error-bg:#FCE8E6;--error-text:#B42318;--info-bg:#E7F0F8;--info-text:#285F8F;--unknown-bg:#F0F1EF;--unknown-text:#626B64;
+--font-heading:"Playfair Display",serif;--font-body:"Be Vietnam Pro",sans-serif;--radius-card:16px;--radius-button:10px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-main);color:var(--text-primary);font:16px/1.6 var(--font-body)}
+header,footer{background:var(--primary);color:var(--text-white);padding:16px max(16px,calc((100% - 1068px)/2))}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+header a{color:var(--text-white);text-decoration:none}
+.logo{font:700 1.4rem var(--font-heading)}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{padding:4px 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:16px}
+h1,h2{font-family:var(--font-heading);color:var(--text-heading);line-height:1.3}
+h1{font-size:clamp(1.8rem,5vw,3rem)}
+a{color:var(--secondary)}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{background:var(--bg-cream);border-radius:var(--radius-card);padding:32px 20px}
+.btn,.card>a{display:inline-block;border-radius:var(--radius-button);padding:9px 18px;text-decoration:none;font-weight:600}
+.btn{background:var(--primary);color:var(--text-white)}.btn:hover{background:var(--primary-hover)}
+.card>a{background:var(--pale-green);color:var(--primary)}
+.areas{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.areas a{display:block;background:var(--pale-green);color:var(--primary);border-radius:var(--radius-card);padding:20px;font-weight:600;text-decoration:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card,#detail{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:16px}
+#detail:empty{display:none}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.875rem;background:var(--unknown-bg);color:var(--unknown-text)}
+.tag[data-type="Du lịch sinh thái"]{background:#E5F0E5;color:#245B45}
+.tag[data-type="Du lịch trải nghiệm"]{background:#F4EBDD;color:#80552D}
+.tag[data-type="Du lịch văn hóa"]{background:#E9EAF5;color:#50568A}
+.tag[data-type="Du lịch biển"]{background:#E2F0F3;color:#27677B}
+.tag[data-type="Ẩm thực địa phương"]{background:#F8E9E1;color:#995B3D}
+img{max-width:100%;height:auto}dt{font-weight:600;color:var(--text-secondary)}dd{margin:0 0 10px;overflow-wrap:anywhere}
+footer{font-size:.875rem;margin-top:32px}
+body[data-page="index"]{background:#10291f;color:#fff}
+.home h1{color:#fff;font-size:clamp(2.4rem,7vw,4.6rem);max-width:12ch;margin:24px 0 8px}
+.home{display:grid;gap:24px;align-items:end}
+.intro p{max-width:46ch}
+.btn.light{background:#cfe8b8;color:#193F30;margin:0 8px 8px 0}
+.btn.line{background:transparent;border:1px solid #fff;color:#fff}
+.tiles{display:grid;gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:18px;border-radius:var(--radius-card);color:#fff;text-decoration:none;
+background:linear-gradient(transparent 30%,rgba(9,28,20,.85)),var(--anh) center/cover,#376C52}
+.tile strong{font:700 1.6rem var(--font-heading)}
+@media(min-width:760px){.home{grid-template-columns:1fr 1.1fr;min-height:75vh}.intro{align-self:center}.tiles{grid-template-columns:repeat(3,1fr);height:100%}.tile:nth-child(2){margin-block:40px 0}.tile:nth-child(3){margin-block:80px 0}}
+.filters{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end;background:var(--pale-green);padding:16px;border-radius:var(--radius-card)}
+.filters label{display:grid;gap:4px;font-weight:600}
+.filters input,.filters select,.filters button{font:inherit;min-height:44px;border-radius:var(--radius-button)}
+.filters input,.filters select{width:100%;border:1px solid var(--border);padding:0 10px;background:#fff;color:var(--text-primary)}
+.filters button{border:0;cursor:pointer}

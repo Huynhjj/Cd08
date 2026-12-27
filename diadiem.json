@@ -1,0 +1,77 @@
+[
+  {
+    "id": "DL01",
+    "ten": "Địa điểm mẫu A (dữ liệu giả)",
+    "khuVuc": "Vĩnh Long",
+    "xaPhuong": null,
+    "moTa": "Mô tả mẫu để thử giao diện.",
+    "loaiHinh": "Loại mẫu",
+    "hoatDong": [
+      "Hoạt động mẫu"
+    ],
+    "soThich": [
+      "thiên nhiên"
+    ],
+    "thoiLuong": null,
+    "chiPhi": null,
+    "ngayGia": null,
+    "quyTac": null,
+    "anh": null,
+    "quyenAnh": null,
+    "linkBanDo": null,
+    "viDo": null,
+    "kinhDo": null,
+    "nguon": null,
+    "ngayDoiChieu": null
+  },
+  {
+    "id": "DL02",
+    "ten": "Địa điểm mẫu B (dữ liệu giả)",
+    "khuVuc": "Bến Tre",
+    "xaPhuong": null,
+    "moTa": "Mô tả mẫu để thử giao diện.",
+    "loaiHinh": "Loại mẫu",
+    "hoatDong": [
+      "Hoạt động mẫu"
+    ],
+    "soThich": [
+      "thiên nhiên"
+    ],
+    "thoiLuong": null,
+    "chiPhi": null,
+    "ngayGia": null,
+    "quyTac": null,
+    "anh": null,
+    "quyenAnh": null,
+    "linkBanDo": null,
+    "viDo": null,
+    "kinhDo": null,
+    "nguon": null,
+    "ngayDoiChieu": null
+  },
+  {
+    "id": "DL03",
+    "ten": "Địa điểm mẫu C (dữ liệu giả)",
+    "khuVuc": "Trà Vinh",
+    "xaPhuong": null,
+    "moTa": "Mô tả mẫu để thử giao diện.",
+    "loaiHinh": "Loại mẫu",
+    "hoatDong": [
+      "Hoạt động mẫu"
+    ],
+    "soThich": [
+      "thiên nhiên"
+    ],
+    "thoiLuong": null,
+    "chiPhi": null,
+    "ngayGia": null,
+    "quyTac": null,
+    "anh": null,
+    "quyenAnh": null,
+    "linkBanDo": null,
+    "viDo": null,
+    "kinhDo": null,
+    "nguon": null,
+    "ngayDoiChieu": null
+  }
+]

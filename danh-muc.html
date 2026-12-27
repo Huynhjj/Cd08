@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh mục | Vĩnh Long Xanh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="danh-muc">
+<header><a class="logo" href="index.html">Vĩnh Long Xanh</a><nav aria-label="Menu chính"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="danh-muc.html" aria-current="page">Danh mục</a><a href="ban-do.html">Bản đồ</a><a href="tien-ich.html">Tiện ích</a></nav></header>
+<main>
+<h1>Danh mục địa điểm</h1><form id="filters" class="filters" onsubmit="return false">
+<label>Tìm tên hoặc từ khóa<input type="search" name="q"></label>
+<label>Khu vực<select name="kv"><option value="">Tất cả</option><option>Vĩnh Long</option><option>Bến Tre</option><option>Trà Vinh</option></select></label>
+<label>Loại hình<select name="loai"><option value="">Tất cả</option></select></label>
+<label>Sắp xếp<select name="sort"><option value="az">Tên A đến Z</option><option value="za">Tên Z đến A</option><option value="cost">Chi phí thấp trước</option><option value="time">Thời lượng ngắn trước</option></select></label>
+<button type="reset" class="btn">Đặt lại</button>
+</form>
+<p id="status" role="status">Đang tải dữ liệu…</p><div id="list" class="grid"></div>
+</main>
+<footer>Dự án Vĩnh Long Số, chủ đề CĐ08. Dữ liệu hiện tại là dữ liệu giả để thử giao diện.</footer>
+<script src="app.js"></script>
+</body>
+</html>
